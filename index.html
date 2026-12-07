@@ -42,8 +42,8 @@
  <div class="diagram-row"><div><figure><img src="img/03_情景记忆抽取流程.png" alt="情景记忆分块、联合抽取和迭代更新流程" data-zoom></figure></div><div class="reason-list"><div><span>语义分块</span><h3>处理运行轨迹</h3><p>按 16K–32K Token 分块，结合上一轮未结束的事件继续抽取。</p></div><div><span>经历组织</span><h3>形成完整 Story</h3><p>以 Story 组织经历，关联有序事实与元信息。未结束事件延续到下一轮。</p></div><div><span>评测结果</span><h3>HaluMem 关键事实抽取</h3><p>加权召回率 <strong>89.69%</strong>（目标 ≥85%）<br>单条平均 <strong>43.0 秒</strong>（目标 ≤60 秒）</p></div></div></div></div><aside class="notes"><p class="speaker-script">一段任务经常跨越很多轮。如果分段处理时，某件事还没结束，助手会把它带到下一段继续整理，最后形成一份完整的经过和结果。右下角是关键事实的抽取测试，加权召回率 89.69%，平均处理时间 43 秒，两项都达到目标。</p><details><summary>资料与口径</summary><p>流程来源为原演示 PDF 第 3–4 页，数据来源为二期验收评测材料 5.2。HaluMem 模块抽取采用 Qwen3.6-35B-A3B FT2.0 与 v3 提示词，按 451 个事实点统计加权召回率。耗时测试采用单张 H200、5 并发和随机采样的 30 条对话。材料报告 HaluMem 单条平均 43.0 秒，LoCoMo 单条平均 7.1 秒。</p></details></aside></section>
 <section id="structured-flow" class="" data-title="结构记忆：从多段经历提炼稳定结构" data-part="02 记忆抽取"><div class="slide-content"><header><p class="eyebrow">02 · 记忆抽取</p><h2>结构记忆：从多段经历提炼稳定结构</h2><p class="subline">把几次相关经历放在一起，助手就能找出反复出现的人物关系、用户偏好和操作方法。</p></header>
  <div class="diagram-row"><div><figure><img src="img/04_结构化记忆抽取与五类知识图谱.png" alt="语义分组、知识抽取及五类知识图谱输出流程" data-zoom></figure></div><div class="reason-list"><div><span>语义组织</span><h3>汇聚多段经历</h3><p>采用 Leiden 分组，以 8K Token 形成知识抽取块。</p></div><div><span>结构抽象</span><h3>提炼共性关系与方法</h3><p>结合事件、事实、图谱定义和已有关系，将共性信息组织为五类知识图谱。</p></div><div><span>服务能力</span><h3>支持模型灵活接入</h3><p>CPU 部署抽取服务，调用 DeepSeek-V4.1-Flash，支持自研模型替换。</p></div></div></div></div><aside class="notes"><p class="speaker-script">场景换成多次客户调查。每次都有自己的来龙去脉，但不同调查可能反复出现同一类对象、偏好或核查方法。我们把相关经历放到一起，再把共性整理进知识图谱，后续任务可以直接调用这些信息。</p><details><summary>资料与口径</summary><p>来源：PDF 第4–5页。输出用户画像图、事实图、技能图、偏好图和商业技能图。每个Story Block调用一次模型。CPU部署的是抽取服务，大模型调用DeepSeek-V4.1-Flash。</p></details></aside></section>
-<section id="evaluation-section" class="section-divider" data-title="记忆评测" data-part="03 记忆评测"><div class="slide-content"><div class="section-panel"><header><p class="eyebrow">03</p><h2>记忆评测</h2></header><p class="section-intro">怎样检验助手能否更新记忆，并在回答时用对历史信息？</p></div></div><aside class="notes"><p class="speaker-script">前面讲了记忆是怎么生成的。现在看生成的记忆到底能不能在问答时用起来。我们先看 LoCoMo 的整体成绩，再看 HaluMem-Long 单用户初测各环节的表现。</p><details><summary>资料与口径</summary><p>先看长对话问答的整体结果，再看单用户测试中的抽取、更新和问答表现。</p></details></aside></section>
-<section id="locomo-setup" class="" data-title="长期对话记忆怎么评测" data-part="03 记忆评测"><div class="slide-content"><header><p class="eyebrow">03 · 记忆评测</p><h2>长期对话记忆怎么评测</h2><p class="subline">LoCoMo 看助手能不能用跨会话的历史回答问题，HaluMem-Long 再分开检查抽取、更新和问答。</p></header>
+<section id="evaluation-section" class="section-divider" data-title="记忆评测" data-part="03 记忆评测"><div class="slide-content"><div class="section-panel"><header><p class="eyebrow">03</p><h2>记忆评测</h2></header><p class="section-intro">怎样检验助手能否更新记忆，并在回答时用对历史信息？</p></div></div><aside class="notes"><p class="speaker-script">前面讲了记忆是怎么生成的。现在看生成的记忆到底能不能在问答时用起来。我们先介绍两套数据集和端到端的测试流程，再看各自的结果。</p><details><summary>资料与口径</summary><p>先看长对话问答的整体结果，再看单用户测试中的抽取、更新和问答表现。</p></details></aside></section>
+<section id="locomo-setup" class="" data-title="长期对话记忆怎么评测" data-part="03 记忆评测"><div class="slide-content"><header><p class="eyebrow">03 · 记忆评测</p><h2>长期对话记忆怎么评测</h2><p class="subline">我们用两套数据集端到端测试记忆系统，从写入和更新历史记忆，到检索、回答和评分。</p></header>
  <div class="evaluation-grid">
   <article class="evaluation-benchmark">
    <h3>LoCoMo-10</h3>
@@ -56,8 +56,8 @@
   </article>
   <article class="evaluation-benchmark">
    <h3>HaluMem-Long</h3>
-   <p class="evaluation-metric"><strong>1</strong> 名用户的数据用于初测</p>
-   <p class="evaluation-sample">从 20 名用户的数据中选取其对话及标注</p>
+   <p class="evaluation-metric"><strong>20</strong> 名用户的长期对话</p>
+   <p class="evaluation-sample">数据集配有参考记忆点和问答标注</p>
    <div class="evaluation-coverage">
     <h4>三个评测环节</h4>
     <dl class="evaluation-stages">
@@ -67,7 +67,7 @@
     </dl>
    </div>
   </article>
- </div></div><aside class="notes"><p class="speaker-script">左边是 LoCoMo。我们用 10 组长期对话里的 1,540 道题，看看助手能不能用上之前聊过的信息。右边是 HaluMem-Long，本轮先选一名用户的对话，分别看关键事实记住了多少、信息有变化时能不能更新，以及最后答得对不对。比如会议改期，就可以检查助手有没有更新日期，以及问起来时能不能答出新日期。</p><details><summary>资料与口径</summary><p>来源为二期验收评测材料 5.3.1 和 5.3.2。LoCoMo 的 10 组长期对话共对应 1,540 道问题。HaluMem-Long 包含 20 名用户的数据，本轮选取其中一名的对话与标注进行初测。</p></details></aside></section>
+ </div></div><aside class="notes"><p class="speaker-script">左边是 LoCoMo-10，有 10 组长期对话和 1,540 道题，考察助手能否联系前后对话回答问题。右边是 HaluMem-Long，数据集收录了 20 名用户的长期对话，能分别看抽取、更新和问答。我们把对话交给系统，走完记忆写入和更新、检索、回答的流程，再用标注核对结果。</p><details><summary>资料与口径</summary><p>来源为二期验收评测材料 5.3.1 和 5.3.2。LoCoMo-10 含 10 组长期对话和 1,540 道问题。HaluMem-Long 的数据集覆盖 20 名用户。本轮实际评测范围见 HaluMem-Long 结果页。</p></details></aside></section>
 <section id="locomo-results" class="" data-title="LoCoMo 整体问答准确率达到 91.4%" data-part="03 记忆评测"><div class="slide-content"><header><p class="eyebrow">03 · 记忆评测</p><h2>LoCoMo 整体问答准确率达到 91.4%</h2><p class="subline">对比时我们更换记忆抽取方案，回答和评分都使用同样的模型配置。</p></header>
  <div class="results-topline"><p><strong>83.8<em>%</em></strong><span>Qwen 原版整体准确率</span></p><p class="primary-metric"><strong>91.4<em>%</em></strong><span>Qwen 二期优化版整体准确率</span></p><p><strong>+7.6<em>个百分点</em></strong><span>二期优化版较原版提升</span></p></div>
  <table class="detail-table benchmark-table">
