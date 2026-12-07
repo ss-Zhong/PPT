@@ -60,7 +60,8 @@ button:focus-visible,a:focus-visible,img[tabindex]:focus-visible{outline:2px sol
  padding:56px 64px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-feature)
 }
 .reveal .section-panel .eyebrow{margin-bottom:var(--space-lg);font-family:var(--serif);font-size:24px;letter-spacing:.04em;color:var(--accent)}
-.reveal .section-panel h2{font-size:72px;line-height:1.1}
+.reveal .section-panel h2,.reveal .thank-you h2{font-size:72px;line-height:1.1}
+.reveal .thank-you .slide-content{display:grid;place-items:center;padding:48px 56px;text-align:center}
 .reveal .section-intro{margin-top:var(--space-lg);color:var(--body);font-size:24px}
 .roadmap-table{margin-top:32px!important;table-layout:fixed;height:432px}.roadmap-table td{padding:24px 16px;font-size:19px;line-height:1.7}.roadmap-table th{padding:14px 16px}
 .roadmap-table th:first-child{width:21%}.roadmap-table th:nth-child(2){width:21%}.roadmap-table th:nth-child(3){width:32%}.roadmap-table th:last-child{width:26%}.roadmap-table td:first-child{font-family:var(--serif);font-size:26px;font-weight:500}.roadmap-table td:nth-child(3){color:var(--muted)}.roadmap-table td:last-child{color:var(--muted);font-size:18px}
