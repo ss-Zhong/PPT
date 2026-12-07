@@ -3,6 +3,8 @@
   const slides = [...document.querySelectorAll('.slides > section')];
   const contents = document.getElementById('contents');
   const viewer = document.getElementById('image-viewer');
+  const speakerScript = document.getElementById('speaker-script');
+  const dialogs = [contents, viewer, speakerScript];
   const counter = document.getElementById('slide-counter');
   const groups = new Map();
   slides.forEach((slide, index) => {
@@ -30,9 +32,18 @@
   }
   const toggleContents = () => {
     if (viewer.open) viewer.close();
+    if (speakerScript.open) speakerScript.close();
     if (contents.open) contents.close(); else contents.showModal();
   };
   document.getElementById('menu-toggle').addEventListener('click', toggleContents);
+  document.getElementById('script-toggle').addEventListener('click', () => {
+    const slide = Reveal.getCurrentSlide();
+    if (!slide) return;
+    const notes = slide.querySelector('.notes').cloneNode(true);
+    document.getElementById('speaker-script-title').textContent = slide.dataset.title;
+    document.getElementById('speaker-script-body').replaceChildren(...notes.childNodes);
+    speakerScript.showModal();
+  });
   document.getElementById('fullscreen-toggle').addEventListener('click', async () => {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
@@ -40,7 +51,7 @@
       else if (document.documentElement.webkitRequestFullscreen) document.documentElement.webkitRequestFullscreen();
     } catch (error) { console.warn('浏览器未允许全屏，请使用浏览器的全屏菜单。', error); }
   });
-  for (const dialog of [contents, viewer]) {
+  for (const dialog of dialogs) {
     dialog.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
@@ -74,18 +85,17 @@
     const index = slides.indexOf(slide);
     const chapter = slide.dataset.part.replace(/^0[1-4] /, '');
     counter.textContent = `${String(index + 1).padStart(2, '0')} / ${slides.length} · ${chapter}`;
-    document.body.classList.toggle('on-dark', slide.classList.contains('cover') || slide.classList.contains('closing'));
     document.title = `${slide.dataset.title} · Agent 记忆项目二期验收`;
     document.querySelectorAll('[data-slide-index]').forEach(button => button.setAttribute('aria-current', String(Number(button.dataset.slideIndex) === index)));
   }
   Reveal.initialize({
-    width:1280, height:720, margin:0.025, minScale:0.15, maxScale:3.0,
+    width:1280, height:720, margin:0.08, minScale:0.15, maxScale:3.0,
     center:false, hash:true, history:true, controls:true,
-    controlsLayout:'edges', controlsBackArrows:'visible', progress:true,
+    controlsLayout:'edges', controlsBackArrows:'visible', progress:false,
     transition:'none',
     transitionSpeed:'fast', backgroundTransition:'none', navigationMode:'linear',
     scrollActivationWidth:0, showNotes:false, pdfSeparateFragments:false, pdfMaxPagesPerSlide:1,
-    keyboardCondition:() => !contents.open && !viewer.open,
+    keyboardCondition:() => dialogs.every(dialog => !dialog.open),
     plugins:[RevealNotes]
   }).then(updateState);
   Reveal.on('slidechanged', updateState);
