@@ -47,7 +47,7 @@
  <div class="evaluation-grid">
   <article class="evaluation-benchmark">
    <h3>LoCoMo-10</h3>
-   <p class="evaluation-metric"><strong>1.6 万</strong> tokens / 组（平均约）</p>
+   <p class="evaluation-metric"><strong>16k</strong> tokens / 组（平均约）</p>
    <p class="evaluation-sample">10 组双人对话，每组平均约 600 轮，最多 32 场会话<br>本次评测 1,540 道题，部分题目带有对话证据标注</p>
    <div class="evaluation-coverage">
     <h4>四类问答题</h4>
@@ -56,7 +56,7 @@
   </article>
   <article class="evaluation-benchmark">
    <h3>HaluMem-Long</h3>
-   <p class="evaluation-metric"><strong>100 万</strong> tokens / 用户（平均约）</p>
+   <p class="evaluation-metric"><strong>1000k</strong> tokens / 用户（平均约）</p>
    <p class="evaluation-sample">20 名用户与助手的长期对话，每人平均 120 场会话<br>全量数据标注了 14,948 个记忆点和 3,467 组问答</p>
    <div class="evaluation-coverage">
     <h4>三个评测环节</h4>
@@ -67,7 +67,7 @@
     </dl>
    </div>
   </article>
- </div></div><aside class="notes"><p class="speaker-script">左边是 LoCoMo-10。每组对话平均约 600 轮，最长跨 32 场会话，我们用其中 1,540 道题测试助手能否联系前后对话来回答。右边是 HaluMem-Long，每名用户平均有 120 场会话，约 100 万 tokens。Token 是模型处理文本时使用的计量单位。这个数据集有参考记忆点和问答标注，因此能分别检查系统有没有记住事实、有没有跟上信息变化、最后有没有答对。两套测试都把对话交给完整的记忆系统，走完写入、更新、检索和回答，再用标注评分。</p><details><summary>资料与口径</summary><p>LoCoMo-10 数据集规模来自 ACL 2024 论文 https://aclanthology.org/2024.acl-long.747/ 。HaluMem-Long 数据集规模来自官方数据说明 https://github.com/MemTensor/HaluMem#-dataset-overview 。LoCoMo-10 的 1,540 道题是二期验收材料 5.3.1 记录的本次评测题数。HaluMem-Long 本轮评测范围见结果页。</p></details></aside></section>
+ </div></div><aside class="notes"><p class="speaker-script">左边是 LoCoMo-10。每组对话平均约 600 轮，最长跨 32 场会话，我们用其中 1,540 道题测试助手能否联系前后对话来回答。右边是 HaluMem-Long，每名用户平均有 120 场会话，约 1000k tokens。Token 是模型处理文本时使用的计量单位。这个数据集有参考记忆点和问答标注，因此能分别检查系统有没有记住事实、有没有跟上信息变化、最后有没有答对。两套测试都把对话交给完整的记忆系统，走完写入、更新、检索和回答，再用标注评分。</p><details><summary>资料与口径</summary><p>LoCoMo-10 数据集规模来自 ACL 2024 论文 https://aclanthology.org/2024.acl-long.747/ 。HaluMem-Long 数据集规模来自官方数据说明 https://github.com/MemTensor/HaluMem#-dataset-overview 。LoCoMo-10 的 1,540 道题是二期验收材料 5.3.1 记录的本次评测题数。HaluMem-Long 本轮评测范围见结果页。</p></details></aside></section>
 <section id="locomo-results" class="" data-title="LoCoMo 整体问答准确率达到 91.4%" data-part="03 记忆评测"><div class="slide-content"><header><p class="eyebrow">03 · 记忆评测</p><h2>LoCoMo 整体问答准确率达到 91.4%</h2><p class="subline">对比时我们更换记忆抽取方案，回答和评分都使用同样的模型配置。</p></header>
  <div class="results-topline"><p><strong>83.8<em>%</em></strong><span>Qwen 原版整体准确率</span></p><p class="primary-metric"><strong>91.4<em>%</em></strong><span>Qwen 二期优化版整体准确率</span></p><p><strong>+7.6<em>个百分点</em></strong><span>二期优化版较原版提升</span></p></div>
  <table class="detail-table benchmark-table">
