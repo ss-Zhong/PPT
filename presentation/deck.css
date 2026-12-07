@@ -99,7 +99,7 @@ button:focus-visible,a:focus-visible,img[tabindex]:focus-visible{outline:2px sol
 .quality-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-top:28px;align-items:start}
 .detail-table th{font-size:16px;padding:13px 10px}.detail-table td{font-size:17px;padding:15px 10px;line-height:1.5}
 .detail-table td:not(:first-child),.detail-table th:not(:first-child){text-align:right}
-.quality-grid .detail-table{table-layout:fixed;height:369px}.quality-grid .detail-table th:first-child{width:54%}.quality-grid .detail-table th:not(:first-child){width:23%}.quality-grid .detail-table td{font-size:19px;padding:15px 12px}
+.quality-grid .detail-table{height:369px}.compile-model-column{width:43%}
 .acceptance-results{display:grid;gap:var(--space-sm)}
 .acceptance-results>div{padding:var(--space-sm) var(--space-lg)}
 .acceptance-results span{font-size:17px;color:var(--muted);display:block}.acceptance-results strong{display:block;color:var(--accent);font-family:var(--serif);font-weight:400;font-size:44px;letter-spacing:-.025em;line-height:1.15;margin-top:6px}
