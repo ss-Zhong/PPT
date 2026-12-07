@@ -106,13 +106,14 @@
   <tr><td>MemOS</td><td>—</td><td>89.56%</td><td>82.32%</td><td>82.11%</td><td>65.25%</td><td>34.47%</td><td>64.44%</td><td>16.61%</td><td>18.95%</td></tr>
   <tr><td>Zep</td><td>—</td><td>—</td><td>—</td><td>—</td><td>37.35%</td><td>62.14%</td><td>50.19%</td><td>22.51%</td><td>27.30%</td></tr>
   <tr><td>Mem0</td><td>—</td><td>11.89%</td><td>88.01%</td><td>6.22%</td><td>1.45%</td><td>98.51%</td><td>28.11%</td><td>17.29%</td><td>54.60%</td></tr>
-  <tr><td>项目系统 / DeepSeek-V4.1-Flash</td><td>v1</td><td>91.35%</td><td>96.90%</td><td>92.01%</td><td>82.39%</td><td>10.56%</td><td>64.63%</td><td>17.68%</td><td>17.68%</td></tr>
-  <tr><td>项目系统 / DeepSeek-V4.1-Flash</td><td>b1</td><td>93.24%</td><td>97.66%</td><td>93.20%</td><td>91.55%</td><td>4.93%</td><td>70.73%</td><td>12.80%</td><td>16.46%</td></tr>
-  <tr><td>项目系统 / Qwen3.6-35B-A3B</td><td>v1</td><td>71.29%</td><td>93.88%</td><td>74.93%</td><td>56.03%</td><td>31.90%</td><td>57.93%</td><td>20.25%</td><td>19.62%</td></tr>
-  <tr><td>项目系统 / Qwen FT1.0</td><td>v1</td><td>75.17%</td><td>95.56%</td><td>79.20%</td><td>71.13%</td><td>21.83%</td><td>57.93%</td><td>19.51%</td><td>22.56%</td></tr>
-  <tr class="benchmark-focus"><td>项目系统 / Qwen FT2.0</td><td>v1</td><td>83.15%</td><td>96.36%</td><td>85.43%</td><td>75.35%</td><td>19.01%</td><td>61.59%</td><td>21.34%</td><td>17.07%</td></tr>
+  <tr><td>Ours / DeepSeek-V4.1-Flash</td><td>v1</td><td>91.35%</td><td>96.90%</td><td>92.01%</td><td>82.39%</td><td>10.56%</td><td>64.63%</td><td>17.68%</td><td>17.68%</td></tr>
+  <tr><td>Ours / DeepSeek-V4.1-Flash</td><td>b1</td><td>93.24%</td><td>97.66%</td><td>93.20%</td><td>91.55%</td><td>4.93%</td><td>70.73%</td><td>12.80%</td><td>16.46%</td></tr>
+  <tr><td>Ours / Qwen3.6-35B-A3B</td><td>v1</td><td>71.29%</td><td>93.88%</td><td>74.93%</td><td>56.03%</td><td>31.90%</td><td>57.93%</td><td>20.25%</td><td>19.62%</td></tr>
+  <tr><td>Ours / Qwen FT1.0</td><td>v1</td><td>75.17%</td><td>95.56%</td><td>79.20%</td><td>71.13%</td><td>21.83%</td><td>57.93%</td><td>19.51%</td><td>22.56%</td></tr>
+  <tr class="benchmark-focus"><td>Ours / Qwen FT2.0</td><td>v1</td><td>83.15%</td><td>96.36%</td><td>85.43%</td><td>75.35%</td><td>19.01%</td><td>61.59%</td><td>21.34%</td><td>17.07%</td></tr>
+  <tr class="benchmark-focus"><td>Ours / Qwen FT2.0</td><td>v3</td><td>85.92%</td><td>96.92%</td><td>87.28%</td><td>84.51%</td><td>11.27%</td><td>66.46%</td><td>13.41%</td><td>20.12%</td></tr>
  </tbody></table>
-</div><aside class="notes"><p class="speaker-script">这一页是单用户初测，可以横向看抽取、更新和问答。用 Qwen 的项目方案，二期版本的更新正确率从 56.03% 提高到 75.35%，问答正确率从 57.93% 到 61.59%。本次样本里，Qwen 的问答幻觉率还有小幅上升，表里也列了出来。</p><details><summary>资料与口径</summary><p>来源为二期验收评测材料 5.3.2。项目系统的五行均使用 v1 回答提示词。Qwen 指 Qwen3.6-35B-A3B，DeepSeek 指 DeepSeek-V4.1-Flash。项目系统的回答与评分模型均为 Qwen3.6-35B-A3B。数据集包含 20 名用户，本轮使用其中一名的对话与标注。</p></details></aside></section>
+</div><aside class="notes"><p class="speaker-script">这一页是单用户初测。看最后两行，Qwen FT2.0 的抽取提示词从 v1 换为 v3 后，整体问答正确率从 61.59% 提高到 66.46%，问答幻觉率从 21.34% 降到 13.41%，记忆更新正确率达到 84.51%。</p><details><summary>资料与口径</summary><p>来源为二期验收评测材料 5.3.2 及补充评测表。Ours 各行均使用 v1 回答提示词，表列的是抽取提示词。Qwen 指 Qwen3.6-35B-A3B，DeepSeek 指 DeepSeek-V4.1-Flash。Ours 的回答与评分模型均为 Qwen3.6-35B-A3B。数据集包含 20 名用户，本轮使用其中一名的对话与标注。</p></details></aside></section>
 <section id="evaluation-next" class="" data-title="面向任务与专业场景的评测拓展" data-part="03 记忆评测"><div class="slide-content"><header><p class="eyebrow">03 · 记忆评测</p><h2>面向任务与专业场景的评测拓展</h2><p class="subline">下一步要看助手能否说清工具执行过程，并把过往经验用到新的专业问题上。</p></header>
  <div class="extension-cards">
   <article><p class="card-label">AMA-Bench</p><h3>任务经历理解</h3><dl><div><dt>评测场景</dt><dd>网页、代码、数据库和游戏等任务的执行记录</dd></div><div><dt>能力目标</dt><dd>从执行记录中找出关键事实，理解因果关系和状态变化，归纳任务过程。</dd></div></dl></article>
