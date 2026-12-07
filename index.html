@@ -42,11 +42,11 @@
  <colgroup><col class="compile-model-column"><col span="4"></colgroup>
  <thead><tr><th scope="col">编译模型</th><th scope="col">L3 覆盖率</th><th scope="col">平均覆盖率</th><th scope="col">信息准确率</th><th scope="col">类 F1 分数</th></tr></thead>
  <tbody>
-  <tr><td>DeepSeek-v4-flash-0731（参考）</td><td>98.83%</td><td>97.86%</td><td>99.51%</td><td>99.17%</td></tr>
-  <tr><td>Qwen3.6-35B-A3B（未微调）</td><td>93.77%</td><td>91.90%</td><td>98.55%</td><td>96.10%</td></tr>
-  <tr><td>Qwen3.8-27B（未微调）</td><td>96.89%</td><td>94.17%</td><td>98.67%</td><td>97.77%</td></tr>
-  <tr><td>Qwen3.6-35B-A3B-reform（旧版）</td><td>96.50%</td><td>97.02%</td><td>98.82%</td><td>97.64%</td></tr>
-  <tr class="highlight"><td>Qwen3.6-35B-A3B-reform-dft（二期）</td><td>98.83%</td><td>97.20%</td><td>98.84%</td><td>98.84%</td></tr>
+  <tr><td>DeepSeek-v4-flash-0731</td><td>98.83%</td><td>97.86%</td><td>99.51%</td><td>99.17%</td></tr>
+  <tr><td>Qwen3.8-27B</td><td>96.89%</td><td>94.17%</td><td>98.67%</td><td>97.77%</td></tr>
+  <tr><td>Qwen3.6-35B-A3B</td><td>93.77%</td><td>91.90%</td><td>98.55%</td><td>96.10%</td></tr>
+  <tr><td>Qwen3.6-35B-A3B-reform</td><td>96.50%</td><td>97.02%</td><td>98.82%</td><td>97.64%</td></tr>
+  <tr class="highlight"><td>Qwen3.6-35B-A3B-reform-dft</td><td>98.83%</td><td>97.20%</td><td>98.84%</td><td>98.84%</td></tr>
  </tbody></table></div><div class="acceptance-results"><div><span>平均覆盖率</span><strong>97.20<em>%</em></strong><small>验收目标 85% 以上</small></div><div><span>信息准确率</span><strong>98.84<em>%</em></strong><small>验收目标 85% 以上</small></div><div><span>平均处理时长</span><strong>约 58<em>秒</em></strong><small>验收目标 120 秒以内</small><p>单张 H100，FP8 测速</p></div></div></div></div><aside class="notes"><p class="speaker-script">先看表里最后一行。相比同一基座的未微调版本，二期模型的平均覆盖率从 91.90% 提升到 97.20%，信息准确率达到 98.84%。L3 覆盖率与 DeepSeek 参考方案同为 98.83%。右侧三项都达到验收要求，单卡 H100 的 FP8 测速平均约 58 秒。</p><details><summary>资料与口径</summary><p>来源为二期验收评测材料 5.1。L3 覆盖率和平均覆盖率分别取 Coverage Recall 的 L3 和 Avg，信息准确率取 Grounded Precision。右侧质量指标对应 Qwen3.6-35B-A3B-reform-dft。性能测试采用单张 H100、FP8 与 MTP，512K 场景下平均约 58 秒，单次运行稳定在 64 秒以内。质量结果和 FP8 测速按各自配置报告。</p></details></aside></section>
 <section id="extraction-section" class="section-divider" data-title="记忆抽取" data-part="02 记忆抽取"><div class="slide-content"><div class="section-panel"><header><p class="eyebrow">02</p><h2>记忆抽取</h2></header><p class="section-intro">汇报结束后，这次准备过程能为下一次留下什么？</p></div></div><aside class="notes"><p class="speaker-script">周三汇报完成，眼前的任务结束了。接下来讲这次准备过程能留下什么，以及下次遇到类似任务时该怎么复用。</p><details><summary>资料与口径</summary><p>从当前任务的摘要转到完整经历，再说明怎样从多段经历中提炼共性。</p></details></aside></section>
 <section id="extraction-purpose" class="purpose" data-title="记忆抽取：从完整经历到抽象结构" data-part="02 记忆抽取"><div class="slide-content"><header><p class="eyebrow">02 · 记忆抽取</p><h2>记忆抽取：从完整经历到抽象结构</h2><p class="subline">这次汇报留下完整经过，多次汇报还能提炼出常用的表达偏好和准备方法。</p></header>
