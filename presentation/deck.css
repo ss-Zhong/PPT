@@ -124,14 +124,13 @@ button:focus-visible,a:focus-visible,img[tabindex]:focus-visible{outline:2px sol
 .results-topline em{font-family:var(--r-main-font);font-size:19px;letter-spacing:0;margin-left:5px}.results-topline span{font-size:16px;color:var(--muted);display:block;margin-top:7px}
 .benchmark-table{table-layout:fixed}.benchmark-table th{padding:10px 12px}.benchmark-table td{font-size:18px;padding:10px 12px}
 .benchmark-table .scheme-column{width:22%}.benchmark-table .prompt-column{width:12%}
-.reveal .benchmark-table tr.benchmark-focus{background:var(--accent-soft)}.benchmark-focus td:first-child{font-weight:600}
-.benchmark-table td.key-result{background:var(--accent-fill);color:var(--ink);font-weight:700}
-.benchmark-table th:nth-child(2),.benchmark-table td:nth-child(2){text-align:center}
+.reveal .benchmark-table :is(th,td){text-align:center;vertical-align:middle}
+.benchmark-focus td:first-child{font-weight:600}
+.benchmark-table td.key-result{background:var(--accent-soft);color:#963e2b;font-weight:700}
 .reveal .halumem-table{margin-top:24px}.halumem-table .scheme-column{width:19%}.halumem-table .prompt-column{width:7%}
 .halumem-table th,.halumem-table td{padding:7px 8px}.halumem-table th{font-size:15px}
-.halumem-table th[scope="colgroup"]{text-align:center;background:var(--card-strong)}
+.halumem-table th[scope="colgroup"]{background:var(--card-strong)}
 .halumem-table th[scope="colgroup"]:nth-child(4){background:var(--card)}
-.halumem-table thead tr+tr th{text-align:right}
 .halumem-table td{font-size:17px}
 .extension-cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);margin-top:28px}
 .extension-cards article{padding:var(--space-xl)}
