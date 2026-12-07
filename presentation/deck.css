@@ -52,7 +52,6 @@ button:focus-visible,a:focus-visible,img[tabindex]:focus-visible{outline:2px sol
 .reveal .cover-kicker{font-size:15px;letter-spacing:.12em;color:var(--muted)}
 .reveal .cover h1{margin-top:76px;letter-spacing:-.025em}
 .reveal .cover-subtitle{font-family:var(--serif);font-size:34px;margin-top:var(--space-md);color:var(--ink)}
-.reveal .cover-intro{font-size:21px;color:var(--body);margin-top:var(--space-lg);line-height:1.65}
 .cover-chapters{position:absolute;left:64px;right:64px;bottom:96px;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-lg)}
 .cover-chapters>div{padding:var(--space-md);display:flex;gap:var(--space-sm);align-items:baseline;background:var(--card);border-radius:var(--radius-card)}
 .cover-chapters span{color:var(--accent);font-family:var(--serif);font-size:18px}.cover-chapters p{font-family:var(--serif);font-size:26px;color:var(--ink)}
