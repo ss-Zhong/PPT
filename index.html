@@ -105,7 +105,7 @@
   <tr><td>项目系统 / DeepSeek</td><td>b1</td><td>93.24%</td><td>97.66%</td><td>93.20%</td><td>91.55%</td><td>4.93%</td><td>70.73%</td><td>12.80%</td><td>16.46%</td></tr>
   <tr><td>项目系统 / Qwen 原版</td><td>v1</td><td>71.29%</td><td>93.88%</td><td>74.93%</td><td>56.03%</td><td>31.90%</td><td>57.93%</td><td>20.25%</td><td>19.62%</td></tr>
   <tr><td>项目系统 / Qwen FT1.0</td><td>v1</td><td>75.17%</td><td>95.56%</td><td>79.20%</td><td>71.13%</td><td>21.83%</td><td>57.93%</td><td>19.51%</td><td>22.56%</td></tr>
-  <tr class="benchmark-focus"><td>项目系统 / Qwen FT2.0</td><td>v1</td><td class="key-result">83.15%</td><td>96.36%</td><td>85.43%</td><td class="key-result">75.35%</td><td>19.01%</td><td class="key-result">61.59%</td><td>21.34%</td><td>17.07%</td></tr>
+  <tr class="benchmark-focus"><td>项目系统 / Qwen FT2.0</td><td>v1</td><td>83.15%</td><td>96.36%</td><td>85.43%</td><td>75.35%</td><td>19.01%</td><td>61.59%</td><td>21.34%</td><td>17.07%</td></tr>
  </tbody></table>
  <p class="table-note">幻觉率指回答含无依据内容的比例。</p></div><aside class="notes"><p class="speaker-script">这一页是单用户初测，可以横向看抽取、更新和问答。用 Qwen 的项目方案，二期版本的更新正确率从 56.03% 提高到 75.35%，问答正确率从 57.93% 到 61.59%。本次样本里，Qwen 的问答幻觉率还有小幅上升，表里也列了出来。</p><details><summary>资料与口径</summary><p>来源为二期验收评测材料 5.3.2。项目系统的五行均使用 v1 回答提示词。Qwen 指 Qwen3.6-35B-A3B，DeepSeek 指 DeepSeek-V4.1-Flash。项目系统的回答与评分模型均为 Qwen3.6-35B-A3B。数据集包含 20 名用户，本轮使用其中一名的对话与标注。</p></details></aside></section>
 <section id="evaluation-next" class="" data-title="面向任务与专业场景的评测拓展" data-part="03 记忆评测"><div class="slide-content"><header><p class="eyebrow">03 · 记忆评测</p><h2>面向任务与专业场景的评测拓展</h2><p class="subline">下一步要看助手能否说清工具执行过程，并把过往经验用到新的专业问题上。</p></header>
@@ -127,13 +127,13 @@
    <article><h3>WebShop</h3><p>在线购物任务成功率</p><div><strong>55.8%</strong><span>+18.2 个百分点</span></div><small>SkillOpt 为 37.6%</small></article>
   </div>
  </div></div><aside class="notes"><p class="speaker-script">先看右侧两张卡片。在 Qwen3.6-35B-A3B 上，相比 SkillOpt，SkillCred 在交互式任务上提高了 6.2 个百分点，在模拟在线购物任务上提高了 18.2 个百分点。左边是各模型和分任务的结果，可以放大查细节。</p><details><summary>资料与口径</summary><p>来源为原演示 PDF 第 9 页。右侧比较使用 Qwen3.6-35B-A3B 时 SkillCred 和 SkillOpt 的成功率。左侧完整实验图可点击放大，涵盖六种方法、三种模型和各分项。</p></details></aside></section>
-<section id="closing" class="closing" data-title="二期成果与应用方向" data-part="阶段进展"><div class="slide-content"><header><p class="eyebrow">二期验收 · 阶段进展</p><h2>二期成果与应用方向</h2><p class="subline">回到这次验收汇报，看看任务怎样接续、经验怎样复用，以及如何验证每个环节。</p></header>
+<section id="closing" class="closing" data-title="二期成果与应用方向" data-part="阶段进展"><div class="slide-content"><header><p class="eyebrow">二期验收 · 阶段进展</p><h2>二期成果与应用方向</h2><p class="subline">二期完成了记忆编译、抽取和端到端评测，并在两类任务环境中验证了技能优化方法。</p></header>
  <div class="closing-cards">
   <article><h3>任务接续</h3><p>平均覆盖率 <strong>97.20%</strong>，信息准确率 <strong>98.84%</strong><br>FP8 平均编译时长约 <strong>58 秒</strong></p><p class="card-application"><span>应用方向</span>接续多轮办公任务，也可用于游戏 Agent 的长任务</p></article>
   <article><h3>经验沉淀</h3><p>情景记忆抽取链路、五类知识图谱<br>HaluMem 抽取加权召回率 <strong>89.69%</strong></p><p class="card-application"><span>应用方向</span>回溯工作经历，复用用户偏好与业务知识</p></article>
   <article><h3>效果评估</h3><p>LoCoMo 整体问答准确率 <strong>91.4%</strong><br>HaluMem-Long 完成单用户初测</p><p class="card-application"><span>应用方向</span>衡量长期问答表现，支持模型和系统迭代</p></article>
   <article><h3>技能优化</h3><p>SkillCred 在线估值、版本路由与生命周期管理<br>两类任务环境的成功率提升</p><p class="card-application"><span>应用方向</span>选择有效技能，持续改进任务执行方法</p></article>
- </div></div><aside class="notes"><p class="speaker-script">用一次验收汇报回顾四项工作。助手可以接着初稿做，事后留下可回溯的经历，下次用上总结的规则。我们用数据集检验记忆能否正确写入、更新和调用，也研究怎样根据执行表现优化做事流程。同样的接续和经验复用能力也可以用于游戏 Agent 的长任务。</p><details><summary>资料与口径</summary><p>评测数据来源为二期验收评测材料 5.1–5.3。其他技术成果来源为原演示 PDF。应用方向为能力的潜在使用场景。</p></details></aside></section></div></div>
+ </div></div><aside class="notes"><p class="speaker-script">最后总结二期成果。记忆编译和情景记忆抽取的质量与耗时都达到本轮验收指标。LoCoMo 的整体问答准确率达到 91.4%，HaluMem-Long 完成了初测。SkillCred 在两类任务环境中都提高了成功率。这些成果可以支持办公助手和游戏 Agent 接续长任务、复用以往的经验。</p><details><summary>资料与口径</summary><p>评测数据来源为二期验收评测材料 5.1–5.3。其他技术成果来源为原演示 PDF。应用方向为能力的潜在使用场景。</p></details></aside></section></div></div>
 <div id="slide-counter" class="slide-counter" aria-live="polite"></div>
 <dialog id="contents" aria-labelledby="contents-title"><div class="dialog-heading"><div><p class="eyebrow">快速跳转</p><h2 id="contents-title">演示目录</h2></div><button class="close-dialog" type="button" aria-label="关闭目录">关闭 ×</button></div><div id="contents-list"></div><p class="dialog-help">方向键翻页 · Esc 总览 · S 演讲备注 · F 全屏 · M 目录</p></dialog>
 <dialog id="speaker-script" aria-labelledby="speaker-script-title"><div class="dialog-heading"><div><p class="eyebrow">本页讲稿</p><h2 id="speaker-script-title"></h2></div><button class="close-dialog" type="button" aria-label="关闭讲稿">关闭 ×</button></div><div id="speaker-script-body"></div></dialog>
