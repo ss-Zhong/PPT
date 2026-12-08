@@ -22,22 +22,22 @@
 <section id="compile-section" class="section-divider" data-title="记忆编译" data-part="01 记忆编译"><div class="slide-content"><div class="section-panel"><header><p class="eyebrow">01</p><h2>记忆编译</h2></header><p class="section-intro">解决 Agent 在长任务中的上下文管理和任务接续问题</p></div></div><aside class="notes"><p class="speaker-script">第一部分讲记忆编译，它解决长任务的上下文管理和任务接续问题。回到案例，助手下次打开时，需要知道初稿做到哪一步、哪张评测表最新、汇报改到了哪天。</p><details><summary>资料与口径</summary><p>以一项跨三天的项目验收汇报引出工作记忆。</p></details></aside></section>
 <section id="compile-purpose" class="purpose" data-title="为什么需要记忆编译" data-part="01 记忆编译"><div class="slide-content"><header><p class="eyebrow">01 · 记忆编译</p><h2>为什么需要记忆编译</h2><p class="subline">历史记录越积越多，反复读取会增加开销，冗余信息也可能干扰任务执行。</p></header>
  <div class="purpose-layout illustrated-purpose">
-  <div class="purpose-narrative"><span>项目验收汇报</span><h3>已有初稿，<br>下次从哪继续？</h3><p>助手需要找到周一的初稿，同时认出周二收到的最新评测表和提前到周三的汇报安排。</p><p>把汇报目标、草稿进度、更新和待办写进任务摘要，下次打开就能接着做。</p></div>
+  <div class="purpose-narrative"><span>项目验收汇报</span><h3>已有初稿，<br>下次从哪继续？</h3><p>助手需要找到周一的初稿，同时认出周二收到的最新评测表和提前到周三的汇报安排。</p><p>把工作记忆中的目标、进度和待办编入提示词，让模型接着完成任务。</p></div>
   <div class="purpose-detail">
    <h3>下一轮要记住哪些信息</h3>
    <figure><img src="img/08_记忆压缩与任务摘要.png" alt="从项目群消息、会议纪要和评测表提炼任务摘要，保留周一初稿、新评测数据、周三汇报和核对图表的待办" data-zoom></figure>
   </div>
  </div>
-</div><aside class="notes"><p class="speaker-script">任务越长，历史交互和工具调用记录就越多。每次把完整记录都交给模型，会增加计算开销，关键变化也容易淹没在旧信息里。右边展示的是编译后的工作记忆，保留了周一初稿、周二的新数据和改期通知，以及下一步要核对来源、更新图表。助手读到它就能接着做。</p><details><summary>资料与口径</summary><p>方法见原演示 PDF 第 1–3 页。验收汇报为贯穿四个章节的场景示例。压缩保留当前任务所需的信息，编译进一步组织为结构化上下文。</p></details></aside></section>
-<section id="compile-flow" class="" data-title="面向任务接续的结构化记忆编译" data-part="01 记忆编译"><div class="slide-content"><header><p class="eyebrow">01 · 记忆编译</p><h2>面向任务接续的结构化记忆编译</h2><p class="subline">把汇报目标、草稿进度和待办整理成结构化工作记忆，供下一轮直接使用。</p></header>
+</div><aside class="notes"><p class="speaker-script">任务越长，历史交互和工具调用记录就越多。每次把完整记录都交给模型，会增加计算开销，冗余信息也可能干扰任务执行。右边示意的是压缩后需要保留的内容，包括周一的初稿、周二的新数据和改期通知，以及核对来源、更新图表的待办。编译会把这些关键信息放进下一轮给模型的提示词。</p><details><summary>资料与口径</summary><p>方法见原演示 PDF 第 1–3 页。验收汇报为贯穿四个章节的场景示例。压缩保留当前任务所需的信息，编译进一步组织为结构化上下文。</p></details></aside></section>
+<section id="compile-flow" class="" data-title="面向任务接续的结构化记忆编译" data-part="01 记忆编译"><div class="slide-content"><header><p class="eyebrow">01 · 记忆编译</p><h2>面向任务接续的结构化记忆编译</h2><p class="subline">将当前工作记忆压缩并编译成最终提示词，作为下一轮执行任务的模型输入。</p></header>
  <div class="diagram-row">
   <div><figure><img src="img/01_工作记忆编译流程.png" alt="工作记忆的输入、字段处理与结构化输出" data-zoom></figure></div>
   <div class="reason-list">
-   <div><span>输入</span><h3>汇集工作记录</h3><p>读取项目群消息、会议纪要、评测表和已有初稿。</p></div>
-   <div><span>处理</span><h3>按字段组织工作记忆</h3><p>分别记录任务目标、计划、进度、外部信息和待办。</p></div>
-   <div><span>输出</span><h3>接着更新初稿</h3><p>下次读到摘要，助手就知道要用哪份评测表更新图表。</p></div>
+   <div><span>输入</span><h3>当前工作记忆</h3><p>包括对话、工具结果和任务状态，如已有初稿和最新评测表。</p></div>
+   <div><span>处理</span><h3>筛选、压缩并组织关键信息</h3><p>按目标、计划、进度、外部信息和待办生成结构化摘要。</p></div>
+   <div><span>输出</span><h3>最终提示词（Prompt）</h3><p>将结构化摘要编入提示词，让模型用最新评测表更新图表。</p></div>
   </div>
- </div></div><aside class="notes"><p class="speaker-script">编译时先收集工作记录，再按任务目标、执行计划、当前进度、环境信息和待办事项等字段组织。比如，新评测表属于后续需要使用的信息，核对来源和更新图表是待办。经过这样的组织，助手下次能直接找到要改什么、要用哪份材料。</p><details><summary>资料与口径</summary><p>来源：PDF 第1页1.1、1.2。编译按字段组织当前任务所需信息，输入、映射与编译、结构化输出分别对应图中三列。</p></details></aside></section>
+ </div></div><aside class="notes"><p class="speaker-script">编译的输入是 Agent 当前的工作记忆，包括对话、工具结果和任务状态。我们筛掉重复信息，把目标、计划、进度和待办组织成结构化摘要，再把摘要编入最终提示词，交给下一轮模型。比如，提示词让模型知道已有初稿、该用哪份评测表、接下来要更新哪部分图表。</p><details><summary>资料与口径</summary><p>来源：PDF 第1页1.1、1.2。图中右侧展示压缩后的结构化摘要，其内容编入模型下一轮使用的最终提示词。</p></details></aside></section>
 <section id="compile-parallel" class="" data-title="多层次并行加速记忆编译" data-part="01 记忆编译"><div class="slide-content"><header><p class="eyebrow">01 · 记忆编译</p><h2>多层次并行加速记忆编译</h2><p class="subline">独立字段同时处理，超长字段拆开处理，再用模型内置能力加快生成。</p></header>
  <div class="parallel-grid"><div><figure><img src="img/02_记忆字段依赖图与并行调度.png" alt="记忆字段依赖图与分层并行调度" data-zoom></figure></div><ol class="method-rows"><li><h3>字段之间并行</h3><p>构建字段依赖图，优先满足依赖，让可独立处理的字段同时运行。</p></li><li><h3>长字段内部并行</h3><p>针对集中了超过 90% 超长记忆内容的输入字段，拆分相关长文本并行编译。</p></li><li><h3>加快模型生成</h3><p>使用 Qwen3.6-35B-A3B 的 MTP 自投机采样，加快模型生成。</p></li></ol></div></div><aside class="notes"><p class="speaker-script">完整编译从三个层面加速。第一，按字段依赖安排顺序，把互相独立的字段同时处理。第二，特别长的字段拆成几段并行处理。第三，利用 Qwen 的 MTP，也就是多 Token 预测，让模型在推理时加快生成。</p><details><summary>资料与口径</summary><p>来源：PDF 第1–2页。超过90%的超长记忆内容位于external_buffer，主要影响environment_observation、execution_state。DAG分层处理字段间依赖，字段内另行并行。MTP为Multi-Token Prediction，使用模型内置模块自投机采样。</p></details></aside></section>
 <section id="compile-trigger" class="" data-title="面向任务变化的选择性记忆更新" data-part="01 记忆编译"><div class="slide-content"><header><p class="eyebrow">01 · 记忆编译</p><h2>面向任务变化的选择性记忆更新</h2><p class="subline">根据变化程度选择复用、增量更新或完整编译。新数据和改期只需更新相关字段。</p></header>
