@@ -102,9 +102,9 @@
 </div><aside class="notes"><p class="speaker-script">先看上面的三个数字。经过两阶段微调，并优化记忆抽取提示词后，Qwen 方案的整体问答准确率从 83.8% 提升到 91.4%，提高了 7.6 个百分点，与表中 DeepSeek v1 方案持平。这里同时更新了抽取模型和提示词，回答和评分配置一致。</p><details><summary>资料与口径</summary><p>来源为二期验收评测材料 5.3.1。表中五行均为同一项目记忆系统。Qwen 指 Qwen3.6-35B-A3B，DeepSeek 指 DeepSeek-V4.1-Flash。回答与评分模型均为 Qwen3.6-35B-A3B。7.6 个百分点是抽取模型与提示词组合更新后的整体差值。</p></details></aside></section>
 <section id="halumem-results" class="" data-title="HaluMem-Long 单用户记忆初测" data-part="03 记忆评测"><div class="slide-content"><header><p class="eyebrow">03 · 记忆评测</p><h2>HaluMem-Long 单用户记忆初测</h2><p class="subline">上方展示 Qwen FT2.0 使用 v3 抽取提示词时的结果，下表对比各方案。</p></header>
  <div class="results-topline">
-  <p><strong>85.92<em>%</em></strong><span>记忆抽取加权召回率</span></p>
   <p><strong>84.51<em>%</em></strong><span>记忆更新正确率</span></p>
   <p><strong>66.46<em>%</em></strong><span>整体问答正确率</span></p>
+  <p><strong>+8.53<em>个百分点</em></strong><span>整体问答正确率较未微调版提升</span></p>
  </div>
  <table class="detail-table benchmark-table halumem-table">
  <colgroup><col class="scheme-column"><col class="prompt-column"></colgroup>
@@ -121,7 +121,7 @@
   <tr><td>Qwen FT2.0</td><td>v1</td><td>83.15%</td><td>96.36%</td><td>85.43%</td><td>75.35%</td><td>19.01%</td><td class="overall-score">61.59%</td><td>21.34%</td><td>17.07%</td></tr>
   <tr class="benchmark-focus"><td>Qwen FT2.0</td><td>v3</td><td>85.92%</td><td>96.92%</td><td>87.28%</td><td>84.51%</td><td>11.27%</td><td class="overall-score">66.46%</td><td>13.41%</td><td>20.12%</td></tr>
  </tbody></table>
-</div><aside class="notes"><p class="speaker-script">这一页是单用户初测。上方三张卡片对应 Qwen FT2.0 使用 v3 抽取提示词的结果，依次是加权召回率 85.92%、更新正确率 84.51%、整体问答正确率 66.46%。再对比表格最后两行，v1 的更新正确率为 75.35%，整体问答正确率为 61.59%，问答幻觉率从 v1 的 21.34% 降到 v3 的 13.41%。后续需要扩大评测范围。</p><details><summary>资料与口径</summary><p>来源为二期验收评测材料 5.3.2 及补充评测表。各方案均使用 v1 回答提示词，表列的是抽取提示词。回答与评分模型均为 Qwen3.6-35B-A3B。数据集包含 20 名用户，本轮使用其中一名的对话与标注。</p></details></aside></section>
+</div><aside class="notes"><p class="speaker-script">这一页是单用户初测。Qwen FT2.0 配合 v3 抽取提示词后，记忆更新正确率为 84.51%，整体问答正确率为 66.46%。未微调版使用 v1 抽取提示词，整体问答正确率为 57.93%，两套配置相差 8.53 个百分点。再对比最后两行，同是 Qwen FT2.0，抽取提示词从 v1 换到 v3 后，更新正确率从 75.35% 提高到 84.51%，问答幻觉率从 21.34% 降到 13.41%。后续需要扩大评测范围。</p><details><summary>资料与口径</summary><p>来源为二期验收评测材料 5.3.2 及补充评测表。各方案均使用 v1 回答提示词，表列的是抽取提示词。回答与评分模型均为 Qwen3.6-35B-A3B。数据集包含 20 名用户，本轮使用其中一名的对话与标注。</p></details></aside></section>
 <section id="evolution-section" class="section-divider" data-title="记忆进化" data-part="04 记忆进化"><div class="slide-content"><div class="section-panel"><header><p class="eyebrow">04</p><h2>记忆进化</h2></header><p class="section-intro">从任务执行中积累反馈，让助手下次能选用更有效的做事方法。</p></div></div><aside class="notes"><p class="speaker-script">下次还要准备汇报，助手得判断用哪套整理流程。比如先核对评测表再写结论，或者先起草再回头核数。这里的技能就是可复用的做事方法，接下来讲怎样根据使用表现选版本。</p><details><summary>资料与口径</summary><p>引出 SkillCred，说明为什么要根据实际执行表现选择技能版本。</p></details></aside></section>
 <section id="skill-purpose" class="purpose skill-motivation" data-title="Agent 技能持续进化面临的挑战" data-part="04 记忆进化"><div class="slide-content"><header><p class="eyebrow">04 · 记忆进化</p><h2>Agent 技能持续进化面临的挑战</h2><p class="subline">技能是可复用的做事方法。难点在于识别有效版本、控制验证成本，并衡量每项技能的贡献。</p></header>
  <div class="skill-motivation-layout"><div class="motivation-figure"><figure><img src="img/05_技能进化的局限与在线评估动机.png" alt="三个实验分别展示技能版本进化并非单调改进、额外验证Rollout的累计耗时，以及任务成败无法反映多个技能的局部贡献" data-zoom></figure></div><div class="motivation-columns"><div><h3>新版本未必优于旧版本</h3><p>技能更新后，任务成功率仍可能回落。直接采用最新版本，无法保证性能持续提升。</p></div><div><h3>额外验证难以规模化</h3><p>SkillOpt 等方法每次更新都需额外验证，开销较高，也难以为各类 Skill 构建符合真实任务分布的测试集。</p></div><div><h3>任务成败难以反映技能贡献</h3><p>现实任务往往需要多种 Skill 协作。沿用单 Skill 的评估假设，仅凭任务成败无法识别各 Skill 的实际贡献。</p></div></div></div>
