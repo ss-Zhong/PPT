@@ -146,7 +146,7 @@ button:focus-visible,a:focus-visible,img[tabindex]:focus-visible{outline:2px sol
 }
 .benchmark-table th.overall-score::after{border-top:2px solid var(--accent);border-radius:4px 4px 0 0}
 .benchmark-table tbody tr:last-child .overall-score::after{border-bottom:2px solid var(--accent);border-radius:0 0 4px 4px}
-.reveal .halumem-table{margin-top:24px}.halumem-table .scheme-column{width:25%}.halumem-table .prompt-column{width:7%}
+.halumem-table .scheme-column{width:25%}.halumem-table .prompt-column{width:7%}
 .halumem-table th,.halumem-table td{padding:7px 8px}.halumem-table th{font-size:15px}
 .halumem-table th[scope="colgroup"]{position:relative}
 .halumem-table th[scope="colgroup"]::after{content:"";position:absolute;inset-inline:8px;bottom:0;height:1px;background:#b9ad9b}
