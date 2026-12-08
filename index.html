@@ -20,7 +20,7 @@
   <figure><img src="img/12_项目验收汇报案例.png" alt="水彩办公场景中的 AI 助手、汇报图表、项目资料和台历" data-zoom></figure>
  </div></div><aside class="notes"><p class="speaker-script">以一个 AI 办公助手准备项目验收汇报的场景为例。周一，助手整理资料并写出初稿。周二，项目组提供了新的评测数据，汇报时间也从周五提前到周三。到了周三，助手可以从已有初稿接着做，核对数据并更新图表。它也可以积累这次汇报的经验，用于下一次类似任务。接下来，我们围绕这个案例介绍二期的四项技术工作。</p><details><summary>资料与口径</summary><p>案例用于串联二期各项工作的技术原理。测试设置和实测结果见相应评测页。</p></details></aside></section>
 <section id="compile-section" class="section-divider" data-title="记忆编译" data-part="01 记忆编译"><div class="slide-content"><div class="section-panel"><header><p class="eyebrow">01</p><h2>记忆编译</h2></header><p class="section-intro">把长任务的关键状态整理成工作记忆，让助手在收到新数据后接着做。</p></div></div><aside class="notes"><p class="speaker-script">第一部分讲记忆编译，它解决长任务的上下文管理和任务接续问题。回到案例，助手下次打开时，需要知道初稿做到哪一步、哪张评测表最新、汇报改到了哪天。</p><details><summary>资料与口径</summary><p>以一项跨三天的项目验收汇报引出工作记忆。</p></details></aside></section>
-<section id="compile-purpose" class="purpose" data-title="为什么需要记忆编译" data-part="01 记忆编译"><div class="slide-content"><header><p class="eyebrow">01 · 记忆编译</p><h2>为什么需要记忆编译</h2><p class="subline">历史记录越积越多，反复读取会增加开销，也容易漏掉新数据和改期通知。</p></header>
+<section id="compile-purpose" class="purpose" data-title="为什么需要记忆编译" data-part="01 记忆编译"><div class="slide-content"><header><p class="eyebrow">01 · 记忆编译</p><h2>为什么需要记忆编译</h2><p class="subline">历史记录越积越多，反复读取会增加开销，冗余信息也可能干扰任务执行。</p></header>
  <div class="purpose-layout illustrated-purpose">
   <div class="purpose-narrative"><span>项目验收汇报</span><h3>已有初稿，<br>下次从哪继续？</h3><p>助手需要找到周一的初稿，同时认出周二收到的最新评测表和提前到周三的汇报安排。</p><p>把汇报目标、草稿进度、更新和待办写进任务摘要，下次打开就能接着做。</p></div>
   <div class="purpose-detail">
