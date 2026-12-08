@@ -79,6 +79,8 @@ button:focus-visible,a:focus-visible,img[tabindex]:focus-visible{outline:2px sol
 .reason-list>div>span{font-size:13px;line-height:31px;color:var(--accent);display:block;margin:0;letter-spacing:0}
 .case-intro-layout .reason-list>div>span{font-size:16px;font-weight:600}
 .reason-list p{grid-column:1/-1;font-size:17.5px;line-height:1.5;margin-top:8px;color:var(--body);text-wrap:pretty}
+.reason-list .coverage-result{margin-top:6px}
+.coverage-result strong{color:var(--accent);font-size:26px;line-height:1}
 .reveal .method-rows{list-style:none;counter-reset:method;margin:0;padding:0}
 .method-rows{display:grid;grid-template-rows:repeat(3,1fr);gap:var(--space-sm)}
 .method-rows>li{counter-increment:method;display:grid;grid-template-columns:25px minmax(0,1fr);column-gap:8px;align-content:center;padding:var(--space-sm) var(--space-md)}
