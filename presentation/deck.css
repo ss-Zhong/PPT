@@ -138,6 +138,14 @@ button:focus-visible,a:focus-visible,img[tabindex]:focus-visible{outline:2px sol
 .benchmark-table .scheme-column{width:22%}.benchmark-table .prompt-column{width:12%}
 .reveal .benchmark-table :is(th,td){text-align:center;vertical-align:middle}
 .benchmark-table .benchmark-focus td{background:var(--accent-soft);color:#963e2b;font-weight:700}
+.benchmark-table :is(th,td).overall-score{
+ position:relative;background-image:linear-gradient(#a9583e12,#a9583e12)
+}
+.benchmark-table .overall-score::after{
+ content:"";position:absolute;inset:0;border-inline:2px solid var(--accent);pointer-events:none
+}
+.benchmark-table th.overall-score::after{border-top:2px solid var(--accent);border-radius:4px 4px 0 0}
+.benchmark-table tbody tr:last-child .overall-score::after{border-bottom:2px solid var(--accent);border-radius:0 0 4px 4px}
 .reveal .halumem-table{margin-top:24px}.halumem-table .scheme-column{width:25%}.halumem-table .prompt-column{width:7%}
 .halumem-table th,.halumem-table td{padding:7px 8px}.halumem-table th{font-size:15px}
 .halumem-table th[scope="colgroup"]{position:relative}

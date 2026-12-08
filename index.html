@@ -91,13 +91,13 @@
  <div class="results-topline"><p><strong>83.8<em>%</em></strong><span>Qwen3.6-35B-A3B 整体准确率</span></p><p><strong>91.4<em>%</em></strong><span>Qwen FT2.0 整体准确率</span></p><p><strong>+7.6<em>个百分点</em></strong><span>FT2.0 较未微调版提升</span></p></div>
  <table class="detail-table benchmark-table">
  <colgroup><col class="scheme-column"><col class="prompt-column"><col span="5"></colgroup>
- <thead><tr><th scope="col">记忆抽取方案</th><th scope="col">抽取提示词</th><th scope="col">整体准确率</th><th scope="col">事实回忆</th><th scope="col">跨会话关联</th><th scope="col">时间推理</th><th scope="col">开放域问答</th></tr></thead>
+ <thead><tr><th scope="col">记忆抽取方案</th><th scope="col">抽取提示词</th><th class="overall-score" scope="col">整体准确率</th><th scope="col">事实回忆</th><th scope="col">跨会话关联</th><th scope="col">时间推理</th><th scope="col">开放域问答</th></tr></thead>
  <tbody>
-  <tr><td>DeepSeek-V4.1-Flash</td><td>v1</td><td>91.40%</td><td>92.20%</td><td>94.00%</td><td>94.10%</td><td>68.80%</td></tr>
-  <tr><td>DeepSeek-V4.1-Flash</td><td>v2</td><td>92.30%</td><td>95.20%</td><td>91.50%</td><td>92.80%</td><td>67.70%</td></tr>
-  <tr><td>Qwen3.6-35B-A3B</td><td>v1</td><td>83.80%</td><td>83.00%</td><td>92.60%</td><td>83.20%</td><td>67.70%</td></tr>
-  <tr><td>Qwen FT1.0</td><td>v1</td><td>89.50%</td><td>90.60%</td><td>92.20%</td><td>91.90%</td><td>63.50%</td></tr>
-  <tr class="benchmark-focus"><td>Qwen FT2.0</td><td>v3</td><td>91.40%</td><td>92.90%</td><td>93.60%</td><td>91.90%</td><td>69.80%</td></tr>
+  <tr><td>DeepSeek-V4.1-Flash</td><td>v1</td><td class="overall-score">91.40%</td><td>92.20%</td><td>94.00%</td><td>94.10%</td><td>68.80%</td></tr>
+  <tr><td>DeepSeek-V4.1-Flash</td><td>v2</td><td class="overall-score">92.30%</td><td>95.20%</td><td>91.50%</td><td>92.80%</td><td>67.70%</td></tr>
+  <tr><td>Qwen3.6-35B-A3B</td><td>v1</td><td class="overall-score">83.80%</td><td>83.00%</td><td>92.60%</td><td>83.20%</td><td>67.70%</td></tr>
+  <tr><td>Qwen FT1.0</td><td>v1</td><td class="overall-score">89.50%</td><td>90.60%</td><td>92.20%</td><td>91.90%</td><td>63.50%</td></tr>
+  <tr class="benchmark-focus"><td>Qwen FT2.0</td><td>v3</td><td class="overall-score">91.40%</td><td>92.90%</td><td>93.60%</td><td>91.90%</td><td>69.80%</td></tr>
  </tbody></table>
 </div><aside class="notes"><p class="speaker-script">最后三行是 Qwen 方案，整体准确率从 83.8% 到 91.4%，提高 7.6 个百分点。这个差值对应抽取模型和提示词一起更新，答题和评分的配置一致。右边也能看出，开放域问答的得分低于其他三类题。</p><details><summary>资料与口径</summary><p>来源为二期验收评测材料 5.3.1。表中五行均为同一项目记忆系统。Qwen 指 Qwen3.6-35B-A3B，DeepSeek 指 DeepSeek-V4.1-Flash。回答与评分模型均为 Qwen3.6-35B-A3B。7.6 个百分点是抽取模型与提示词组合更新后的整体差值。</p></details></aside></section>
 <section id="halumem-results" class="" data-title="HaluMem-Long 单用户记忆初测" data-part="03 记忆评测"><div class="slide-content"><header><p class="eyebrow">03 · 记忆评测</p><h2>HaluMem-Long 单用户记忆初测</h2><p class="subline">这次分别看三个环节，记住了多少、有变化时能否更新、最后能不能答对。</p></header>
@@ -106,18 +106,18 @@
  <colgroup span="3"></colgroup><colgroup span="2"></colgroup><colgroup span="3"></colgroup>
  <thead>
   <tr><th rowspan="2" scope="col">系统与抽取方案</th><th rowspan="2" scope="col">抽取<br>提示词</th><th colspan="3" scope="colgroup">记忆抽取</th><th colspan="2" scope="colgroup">记忆更新</th><th colspan="3" scope="colgroup">问答表现</th></tr>
-  <tr><th scope="col">加权召回率</th><th scope="col">目标精确率</th><th scope="col">F1</th><th scope="col">正确率</th><th scope="col">遗漏率</th><th scope="col">整体正确率</th><th scope="col">幻觉率</th><th scope="col">遗漏率</th></tr>
+  <tr><th scope="col">加权召回率</th><th scope="col">目标精确率</th><th scope="col">F1</th><th scope="col">正确率</th><th scope="col">遗漏率</th><th class="overall-score" scope="col">整体正确率</th><th scope="col">幻觉率</th><th scope="col">遗漏率</th></tr>
  </thead>
  <tbody>
-  <tr><td>MemOS</td><td>—</td><td>89.56%</td><td>82.32%</td><td>82.11%</td><td>65.25%</td><td>34.47%</td><td>64.44%</td><td>16.61%</td><td>18.95%</td></tr>
-  <tr><td>Zep</td><td>—</td><td>—</td><td>—</td><td>—</td><td>37.35%</td><td>62.14%</td><td>50.19%</td><td>22.51%</td><td>27.30%</td></tr>
-  <tr><td>Mem0</td><td>—</td><td>11.89%</td><td>88.01%</td><td>6.22%</td><td>1.45%</td><td>98.51%</td><td>28.11%</td><td>17.29%</td><td>54.60%</td></tr>
-  <tr><td>Ours / DeepSeek-V4.1-Flash</td><td>v1</td><td>91.35%</td><td>96.90%</td><td>92.01%</td><td>82.39%</td><td>10.56%</td><td>64.63%</td><td>17.68%</td><td>17.68%</td></tr>
-  <tr><td>Ours / DeepSeek-V4.1-Flash</td><td>b1</td><td>93.24%</td><td>97.66%</td><td>93.20%</td><td>91.55%</td><td>4.93%</td><td>70.73%</td><td>12.80%</td><td>16.46%</td></tr>
-  <tr><td>Ours / Qwen3.6-35B-A3B</td><td>v1</td><td>71.29%</td><td>93.88%</td><td>74.93%</td><td>56.03%</td><td>31.90%</td><td>57.93%</td><td>20.25%</td><td>19.62%</td></tr>
-  <tr><td>Ours / Qwen FT1.0</td><td>v1</td><td>75.17%</td><td>95.56%</td><td>79.20%</td><td>71.13%</td><td>21.83%</td><td>57.93%</td><td>19.51%</td><td>22.56%</td></tr>
-  <tr><td>Ours / Qwen FT2.0</td><td>v1</td><td>83.15%</td><td>96.36%</td><td>85.43%</td><td>75.35%</td><td>19.01%</td><td>61.59%</td><td>21.34%</td><td>17.07%</td></tr>
-  <tr class="benchmark-focus"><td>Ours / Qwen FT2.0</td><td>v3</td><td>85.92%</td><td>96.92%</td><td>87.28%</td><td>84.51%</td><td>11.27%</td><td>66.46%</td><td>13.41%</td><td>20.12%</td></tr>
+  <tr><td>MemOS</td><td>—</td><td>89.56%</td><td>82.32%</td><td>82.11%</td><td>65.25%</td><td>34.47%</td><td class="overall-score">64.44%</td><td>16.61%</td><td>18.95%</td></tr>
+  <tr><td>Zep</td><td>—</td><td>—</td><td>—</td><td>—</td><td>37.35%</td><td>62.14%</td><td class="overall-score">50.19%</td><td>22.51%</td><td>27.30%</td></tr>
+  <tr><td>Mem0</td><td>—</td><td>11.89%</td><td>88.01%</td><td>6.22%</td><td>1.45%</td><td>98.51%</td><td class="overall-score">28.11%</td><td>17.29%</td><td>54.60%</td></tr>
+  <tr><td>Ours / DeepSeek-V4.1-Flash</td><td>v1</td><td>91.35%</td><td>96.90%</td><td>92.01%</td><td>82.39%</td><td>10.56%</td><td class="overall-score">64.63%</td><td>17.68%</td><td>17.68%</td></tr>
+  <tr><td>Ours / DeepSeek-V4.1-Flash</td><td>b1</td><td>93.24%</td><td>97.66%</td><td>93.20%</td><td>91.55%</td><td>4.93%</td><td class="overall-score">70.73%</td><td>12.80%</td><td>16.46%</td></tr>
+  <tr><td>Ours / Qwen3.6-35B-A3B</td><td>v1</td><td>71.29%</td><td>93.88%</td><td>74.93%</td><td>56.03%</td><td>31.90%</td><td class="overall-score">57.93%</td><td>20.25%</td><td>19.62%</td></tr>
+  <tr><td>Ours / Qwen FT1.0</td><td>v1</td><td>75.17%</td><td>95.56%</td><td>79.20%</td><td>71.13%</td><td>21.83%</td><td class="overall-score">57.93%</td><td>19.51%</td><td>22.56%</td></tr>
+  <tr><td>Ours / Qwen FT2.0</td><td>v1</td><td>83.15%</td><td>96.36%</td><td>85.43%</td><td>75.35%</td><td>19.01%</td><td class="overall-score">61.59%</td><td>21.34%</td><td>17.07%</td></tr>
+  <tr class="benchmark-focus"><td>Ours / Qwen FT2.0</td><td>v3</td><td>85.92%</td><td>96.92%</td><td>87.28%</td><td>84.51%</td><td>11.27%</td><td class="overall-score">66.46%</td><td>13.41%</td><td>20.12%</td></tr>
  </tbody></table>
 </div><aside class="notes"><p class="speaker-script">这一页是单用户初测。看最后两行，Qwen FT2.0 的抽取提示词从 v1 换为 v3 后，整体问答正确率从 61.59% 提高到 66.46%，问答幻觉率从 21.34% 降到 13.41%，记忆更新正确率达到 84.51%。</p><details><summary>资料与口径</summary><p>来源为二期验收评测材料 5.3.2 及补充评测表。Ours 各行均使用 v1 回答提示词，表列的是抽取提示词。Qwen 指 Qwen3.6-35B-A3B，DeepSeek 指 DeepSeek-V4.1-Flash。Ours 的回答与评分模型均为 Qwen3.6-35B-A3B。数据集包含 20 名用户，本轮使用其中一名的对话与标注。</p></details></aside></section>
 <section id="evolution-section" class="section-divider" data-title="记忆进化" data-part="04 记忆进化"><div class="slide-content"><div class="section-panel"><header><p class="eyebrow">04</p><h2>记忆进化</h2></header><p class="section-intro">下一次准备汇报时，助手怎样选出更有效的整理流程？</p></div></div><aside class="notes"><p class="speaker-script">下次还要准备汇报，助手得判断用哪套整理流程。比如先核对评测表再写结论，或者先起草再回头核数。这里的技能就是可复用的做事方法，接下来讲怎样根据使用表现选版本。</p><details><summary>资料与口径</summary><p>引出 SkillCred，说明为什么要根据实际执行表现选择技能版本。</p></details></aside></section>
