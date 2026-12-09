@@ -219,10 +219,10 @@ button:focus-visible,a:focus-visible,img[tabindex]:focus-visible{outline:2px sol
 .phase-table{flex:1}
 .phase-table{table-layout:fixed}.phase-table th:first-child{width:22%}.phase-table th:nth-child(2){width:43%}.phase-table th:last-child{width:35%}.phase-table td{font-size:17px;line-height:1.75;padding:12px;color:var(--muted)}
 .phase-table td:first-child{font-size:21px;color:var(--ink);white-space:nowrap}
-.phase-overview{display:grid;grid-template-columns:760px minmax(0,1fr);gap:var(--space-lg);align-items:center;height:448px;margin-top:var(--space-lg)}
-.phase-illustration{height:448px}.phase-illustration figure img{max-width:720px;max-height:405px}
-.phase-reading{display:flex;flex-direction:column;gap:var(--space-md)}
-.phase-reading>div{padding:var(--space-md) var(--space-lg)}
+.phase-overview{display:grid;grid-template-columns:760px minmax(0,1fr);gap:var(--space-lg);margin-top:var(--space-lg)}
+.phase-illustration figure img{max-width:720px;max-height:405px}
+.phase-reading{display:grid;grid-template-rows:repeat(2,1fr);gap:var(--space-md)}
+.phase-reading>div{display:flex;flex-direction:column;justify-content:center;padding:var(--space-md) var(--space-lg)}
 .phase-reading span{display:block;font-size:13px;line-height:1.5;color:var(--accent);margin-bottom:12px}
 .phase-reading h3{font-size:28px;line-height:1.4}
 .phase-reading>div+div h3{font-size:25px}
